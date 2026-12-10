@@ -1,0 +1,58 @@
+cmake_minimum_required(VERSION 3.22)
+project(BuzzyBeat VERSION 0.1.0 LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+option(BUZZY_FETCH_JUCE "Download JUCE when JUCE_DIR is not supplied" ON)
+set(JUCE_DIR "" CACHE PATH "Path to a JUCE checkout")
+
+if (JUCE_DIR)
+    add_subdirectory("${JUCE_DIR}" "${CMAKE_BINARY_DIR}/JUCE")
+elseif (BUZZY_FETCH_JUCE)
+    include(FetchContent)
+    FetchContent_Declare(
+        JUCE
+        GIT_REPOSITORY https://github.com/juce-framework/JUCE.git
+        GIT_TAG 8.0.4
+        GIT_SHALLOW TRUE
+    )
+    FetchContent_MakeAvailable(JUCE)
+else()
+    message(FATAL_ERROR "Set JUCE_DIR to a JUCE checkout or enable BUZZY_FETCH_JUCE")
+endif()
+
+add_subdirectory(Core)
+
+juce_add_plugin(BuzzyGain
+    COMPANY_NAME "Buzzy Beat Music Studio"
+    BUNDLE_ID com.buzzybeat.buzzygain
+    IS_SYNTH FALSE
+    NEEDS_MIDI_INPUT FALSE
+    NEEDS_MIDI_OUTPUT FALSE
+    IS_MIDI_EFFECT FALSE
+    COPY_PLUGIN_AFTER_BUILD TRUE
+    PLUGIN_MANUFACTURER_CODE BzBt
+    PLUGIN_CODE BzGn
+    FORMATS VST3 AU
+    PRODUCT_NAME "Buzzy Gain"
+)
+
+target_sources(BuzzyGain PRIVATE
+    Source/PluginProcessor.cpp
+    Source/PluginProcessor.h
+    Source/PluginEditor.cpp
+    Source/PluginEditor.h
+)
+
+target_include_directories(BuzzyGain PRIVATE Source)
+target_link_libraries(BuzzyGain PRIVATE BuzzyCore juce::juce_audio_utils)
+target_compile_definitions(BuzzyGain PRIVATE
+    JUCE_WEB_BROWSER=0
+    JUCE_USE_CURL=0
+    JUCE_VST3_CAN_REPLACE_VST2=0
+)
+
+enable_testing()
+add_subdirectory(Tests)

@@ -1,0 +1,9 @@
+/build/
+/.vs/
+*.user
+*.suo
+*.vcxproj*
+*.xcodeproj/
+*.app/
+*.vst3/
+*.component/

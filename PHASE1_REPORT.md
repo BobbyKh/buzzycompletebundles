@@ -12,11 +12,11 @@
 
 ## Validation
 
-Static checks completed: the old lime/green palette is absent, and the audio source contains no file/network/logging operations. Build and test execution did not run because the inspected machine has no CMake, C++ compiler, JUCE checkout, Ninja, or pluginval on PATH. No binary, CPU result, latency result, or compatibility result is claimed.
+Static checks completed: the old lime/green palette is absent, and the audio source contains no file/network/logging operations. CMake, Ninja, LLVM-MinGW, and JUCE 8.0.4 were installed. JUCE 8 rejects MinGW support, while the MSVC Build Tools installer returns `0x80070070` because C: has only about 2.6 GB free, even when the main install and cache are redirected to D:. No binary, CPU result, latency result, or compatibility result is claimed.
 
 ## Remaining Issues
 
-- Install/configure CMake, a supported C++17 compiler and JUCE 8.0.4.
+- Free sufficient space on C: and install the MSVC Build Tools C++ workload and Windows SDK, or provide an existing MSVC/clang-cl installation.
 - Configure a Release build, run CTest, and run pluginval on the generated VST3.
 - Add calibrated dBFS meter scaling, factory presets, and platform-specific validation before calling the product release-ready.
 

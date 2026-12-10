@@ -1,0 +1,12 @@
+# ninja log v7
+70	156	8186189045110038	C:/Users/babim/Desktop/BuzzyBeat/build-msvc/JUCE/tools/CMakeFiles/cmake.verify_globs	9ab0385d65cfbafa
+225	332	8186189046649868	extras/Build/juceaide/CMakeFiles/juceaide.dir/__/__/__/modules/juce_core/juce_core_CompilationTime.cpp.obj	3e47011e40f2e48d
+201	855	8186189046419326	extras/Build/juceaide/CMakeFiles/juceaide.dir/__/__/__/modules/juce_graphics/juce_graphics_Sheenbidi.c.obj	6ca26b4b64abf249
+231	8305	8186189046705098	extras/Build/juceaide/CMakeFiles/juceaide.dir/__/__/__/modules/juce_data_structures/juce_data_structures.cpp.obj	41ff6c4fa4c796f4
+207	11238	8186189046479559	extras/Build/juceaide/CMakeFiles/juceaide.dir/__/__/__/modules/juce_events/juce_events.cpp.obj	36a4a74d7c255bc4
+174	16938	8186189046137144	extras/Build/juceaide/CMakeFiles/juceaide.dir/__/juce_build_tools/juce_build_tools.cpp.obj	ed230c00d43e188b
+157	17553	8186189045976845	extras/Build/juceaide/CMakeFiles/juceaide.dir/Main.cpp.obj	18f876100bf285b8
+214	19827	8186189046544706	extras/Build/juceaide/CMakeFiles/juceaide.dir/__/__/__/modules/juce_core/juce_core.cpp.obj	a9df33f6b3f6002b
+188	38629	8186189046277548	extras/Build/juceaide/CMakeFiles/juceaide.dir/__/__/__/modules/juce_graphics/juce_graphics.cpp.obj	c5cc17b180355c19
+195	45466	8186189046364254	extras/Build/juceaide/CMakeFiles/juceaide.dir/__/__/__/modules/juce_graphics/juce_graphics_Harfbuzz.cpp.obj	732d840cc5bc0d1c
+180	54662	8186189046207140	extras/Build/juceaide/CMakeFiles/juceaide.dir/__/__/__/modules/juce_gui_basics/juce_gui_basics.cpp.obj	6ba4eaccca9abaf9

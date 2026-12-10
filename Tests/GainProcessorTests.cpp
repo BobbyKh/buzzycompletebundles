@@ -42,11 +42,12 @@ void testStateRoundTrip()
 {
     BuzzyGainAudioProcessor source;
     source.parameters.getParameter ("gain")->setValueNotifyingHost (0.75f);
+    const auto expectedGain = source.parameters.getRawParameterValue ("gain")->load();
     juce::MemoryBlock state;
     source.getStateInformation (state);
     BuzzyGainAudioProcessor restored;
     restored.setStateInformation (state.getData(), static_cast<int> (state.getSize()));
-    require (std::abs (restored.parameters.getRawParameterValue ("gain")->load() - 0.75f) < 0.001f,
+    require (std::abs (restored.parameters.getRawParameterValue ("gain")->load() - expectedGain) < 0.001f,
              "state should restore parameter values");
 }
 

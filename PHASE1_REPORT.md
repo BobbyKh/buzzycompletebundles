@@ -12,14 +12,14 @@
 
 ## Validation
 
-Static checks completed: the old lime/green palette is absent, and the audio source contains no file/network/logging operations. CMake, Ninja, LLVM-MinGW, and JUCE 8.0.4 were installed. JUCE 8 rejects MinGW support, while the MSVC Build Tools installer returns `0x80070070` because C: has only about 2.6 GB free, even when the main install and cache are redirected to D:. No binary, CPU result, latency result, or compatibility result is claimed.
+Static checks completed: the old lime/green palette is absent, and the audio source contains no file/network/logging operations. CMake 3.31.8, Ninja, MSVC 19.44.35230, Windows SDK 10.0.19041, and JUCE 8.0.4 are installed. Debug and Release configuration/full builds passed on Windows x64. Release CTest passed `2/2`; the Release benchmark completed 10,000 blocks in `0.0070178` seconds. pluginval was not available from winget and has not been run. No latency, memory, host compatibility, or callback peak-time result is claimed.
 
 ## Remaining Issues
 
-- Free sufficient space on C: and install the MSVC Build Tools C++ workload and Windows SDK, or provide an existing MSVC/clang-cl installation.
+- Run pluginval and host smoke tests against the generated VST3.
 - Configure a Release build, run CTest, and run pluginval on the generated VST3.
 - Add calibrated dBFS meter scaling, factory presets, and platform-specific validation before calling the product release-ready.
 
 ## Next Milestone
 
-Build and validate Buzzy Gain on Windows first, then add the shared delay-line and visualisation infrastructure required for Buzzy Echo. Preserve the same parameter/state, real-time safety, and central design-system constraints.
+Buzzy Echo initial implementation is complete. The next milestone is Buzzy Space: define and test the algorithmic reverb topology, preallocate its state, and validate tail behavior without interrupting audio.

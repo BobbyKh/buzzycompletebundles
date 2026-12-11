@@ -54,5 +54,81 @@ target_compile_definitions(BuzzyGain PRIVATE
     JUCE_VST3_CAN_REPLACE_VST2=0
 )
 
+juce_add_plugin(BuzzyEcho
+    COMPANY_NAME "Buzzy Beat Music Studio"
+    BUNDLE_ID com.buzzybeat.buzzyecho
+    IS_SYNTH FALSE
+    NEEDS_MIDI_INPUT FALSE
+    NEEDS_MIDI_OUTPUT FALSE
+    IS_MIDI_EFFECT FALSE
+    COPY_PLUGIN_AFTER_BUILD FALSE
+    PLUGIN_MANUFACTURER_CODE BzBt
+    PLUGIN_CODE BzEc
+    FORMATS VST3 AU
+    PRODUCT_NAME "Buzzy Echo"
+)
+
+target_sources(BuzzyEcho PRIVATE
+    Source/EchoProcessor.cpp
+    Source/EchoProcessor.h
+    Source/EchoEditor.cpp
+    Source/EchoEditor.h
+)
+
+target_include_directories(BuzzyEcho PRIVATE Source)
+target_link_libraries(BuzzyEcho PRIVATE BuzzyCore juce::juce_audio_utils)
+target_compile_definitions(BuzzyEcho PRIVATE
+    JUCE_WEB_BROWSER=0
+    JUCE_USE_CURL=0
+    JUCE_VST3_CAN_REPLACE_VST2=0
+)
+
+juce_add_plugin(BuzzySpace
+    COMPANY_NAME "Buzzy Beat Music Studio"
+    BUNDLE_ID com.buzzybeat.buzzyspace
+    IS_SYNTH FALSE
+    NEEDS_MIDI_INPUT FALSE
+    NEEDS_MIDI_OUTPUT FALSE
+    IS_MIDI_EFFECT FALSE
+    COPY_PLUGIN_AFTER_BUILD FALSE
+    PLUGIN_MANUFACTURER_CODE BzBt
+    PLUGIN_CODE BzSp
+    FORMATS VST3 AU
+    PRODUCT_NAME "Buzzy Space"
+)
+
+target_sources(BuzzySpace PRIVATE
+    Source/SpaceProcessor.cpp
+    Source/SpaceProcessor.h
+    Source/SpaceEditor.cpp
+    Source/SpaceEditor.h
+)
+
+target_include_directories(BuzzySpace PRIVATE Source)
+target_link_libraries(BuzzySpace PRIVATE BuzzyCore juce::juce_audio_utils)
+target_compile_definitions(BuzzySpace PRIVATE
+    JUCE_WEB_BROWSER=0
+    JUCE_USE_CURL=0
+    JUCE_VST3_CAN_REPLACE_VST2=0
+)
+
+function (buzzy_add_plugin target code product)
+    juce_add_plugin(${target}
+        COMPANY_NAME "Buzzy Beat Music Studio"
+        BUNDLE_ID com.buzzybeat.${target}
+        IS_SYNTH FALSE NEEDS_MIDI_INPUT FALSE NEEDS_MIDI_OUTPUT FALSE IS_MIDI_EFFECT FALSE
+        COPY_PLUGIN_AFTER_BUILD FALSE PLUGIN_MANUFACTURER_CODE BzBt PLUGIN_CODE ${code}
+        FORMATS VST3 AU PRODUCT_NAME "${product}")
+    target_sources(${target} PRIVATE ${ARGN})
+    target_include_directories(${target} PRIVATE Source)
+    target_link_libraries(${target} PRIVATE BuzzyCore juce::juce_audio_utils)
+    target_compile_definitions(${target} PRIVATE JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0)
+endfunction()
+
+buzzy_add_plugin(BuzzyEQ BzEq "Buzzy EQ" Source/EQProcessor.cpp Source/EQProcessor.h Source/EQEditor.cpp Source/EQEditor.h)
+buzzy_add_plugin(BuzzyDynamics BzDy "Buzzy Dynamics" Source/DynamicsProcessor.cpp Source/DynamicsProcessor.h Source/DynamicsEditor.cpp Source/DynamicsEditor.h)
+buzzy_add_plugin(BuzzyTune BzTu "Buzzy Tune" Source/TuneProcessor.cpp Source/TuneProcessor.h Source/TuneEditor.cpp Source/TuneEditor.h)
+buzzy_add_plugin(BuzzyComplete BzCp "Buzzy Complete" Source/CompleteProcessor.cpp Source/CompleteProcessor.h Source/CompleteEditor.cpp Source/CompleteEditor.h)
+
 enable_testing()
 add_subdirectory(Tests)

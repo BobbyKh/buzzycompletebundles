@@ -18,7 +18,9 @@ BuzzyGainAudioProcessor::BuzzyGainAudioProcessor()
 juce::AudioProcessorValueTreeState::ParameterLayout BuzzyGainAudioProcessor::createParameterLayout()
 {
     std::vector<std::unique_ptr<juce::RangedAudioParameter>> params;
-    params.push_back (std::make_unique<juce::AudioParameterFloat> (gainId, "Gain", juce::NormalisableRange<float> (-60.0f, 12.0f, 0.01f), 0.0f, "dB"));
+    params.push_back (std::make_unique<juce::AudioParameterFloat> (
+        gainId, "Gain", juce::NormalisableRange<float> (-60.0f, 12.0f, 0.01f), 0.0f,
+        juce::AudioParameterFloatAttributes().withLabel ("dB")));
     params.push_back (std::make_unique<juce::AudioParameterBool> (bypassId, "Bypass", false));
     return { params.begin(), params.end() };
 }

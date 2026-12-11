@@ -6,6 +6,8 @@ Product position: **More Sound. Less CPU.**
 
 ## Current Scope
 
+- Buzzy Gain, Echo, Space, EQ, Dynamics, Tune groundwork, and Complete VST3/AU targets.
+- Buzzy Tune is intentionally not advertised as pitch correction until its DSP blocker is resolved; see `TUNE_BLOCKER.md`.
 - Native JUCE C++17 VST3/AU plugin target.
 - Audio-safe gain processing with 20 ms smoothing and bypass.
 - Stable `gain` and `bypass` parameter IDs with APVTS state persistence.

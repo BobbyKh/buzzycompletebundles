@@ -9,14 +9,14 @@ The current Release configuration builds seven VST3 targets on Windows x64:
 - Buzzy Space
 - Buzzy EQ
 - Buzzy Dynamics
-- Buzzy Tune groundwork
+- Buzzy Tune Signalsmith/YIN monophonic correction engine
 - Buzzy Complete
 
 CTest passes `7/7` with MSVC 19.44.35230, CMake 3.31.8, Ninja, Windows SDK 10.0.19041, and JUCE 8.0.4.
 
 ## Important Boundary
 
-Buzzy Tune intentionally does not alter audio. Its parameter, state, editor, layout, and bypass groundwork are verified, but a real-time pitch detector, note quantiser, phase-coherent pitch shifter, latency reporting, and artifact validation are not implemented. It must not be marketed as automatic pitch correction until those components pass dedicated tests.
+Buzzy Tune uses a bounded YIN detector and Signalsmith Stretch for monophonic pitch, time, formant, and harmony processing. Its target-note quantisation, latency behavior, artifacts, and host behavior still require dedicated offline and DAW validation before it is marketed as a finished automatic pitch-correction product.
 
 ## Remaining Release Work
 

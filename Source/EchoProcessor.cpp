@@ -1,4 +1,5 @@
 #include "EchoProcessor.h"
+#include <BuzzyCore/Visualizer.h>
 #include "EchoEditor.h"
 #include <cmath>
 
@@ -62,6 +63,7 @@ bool BuzzyEchoAudioProcessor::isBusesLayoutSupported (const BusesLayout& layouts
 
 void BuzzyEchoAudioProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::MidiBuffer&)
 {
+    buzzy::ui::sharedVisualizer.push (buffer);
     juce::ScopedNoDenormals noDenormals;
     const auto* delayParameter = parameters.getRawParameterValue (delayId);
     const auto* feedbackParameter = parameters.getRawParameterValue (feedbackId);

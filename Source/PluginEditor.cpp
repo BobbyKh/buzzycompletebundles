@@ -9,11 +9,15 @@ BuzzyGainAudioProcessorEditor::BuzzyGainAudioProcessorEditor (BuzzyGainAudioProc
     setConstrainer (new juce::ComponentBoundsConstrainer());
     getConstrainer()->setSizeLimits (420, 260, 1040, 700);
     buzzy::ui::applyBaseLookAndFeel (getLookAndFeel());
+    gainKnob.setRange (0.0, 24.0, 0.01);
+    gainKnob.setNumDecimalPlacesToDisplay (1);
+    gainKnob.setParameterLabel ("GAIN");
 
     title.setText ("BUZZY BEATS", juce::dontSendNotification);
     title.setFont (juce::Font (juce::Font::getDefaultSansSerifFontName(), 22.0f, juce::Font::bold));
     title.setColour (juce::Label::textColourId, buzzy::ui::colour (buzzy::ui::primaryText));
     addAndMakeVisible (title);
+    addAndMakeVisible (presetMenu);
     subtitle.setText ("More Sound. Less CPU.", juce::dontSendNotification);
     subtitle.setColour (juce::Label::textColourId, buzzy::ui::colour (buzzy::ui::secondaryText));
     addAndMakeVisible (subtitle);
@@ -30,6 +34,7 @@ BuzzyGainAudioProcessorEditor::BuzzyGainAudioProcessorEditor (BuzzyGainAudioProc
     addAndMakeVisible (gainKnob);
     addAndMakeVisible (inputMeter);
     addAndMakeVisible (outputMeter);
+    addAndMakeVisible (visualizer);
     addAndMakeVisible (bypassButton);
     gainAttachment = std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment> (processor.parameters, "gain", gainKnob);
     bypassAttachment = std::make_unique<juce::AudioProcessorValueTreeState::ButtonAttachment> (processor.parameters, "bypass", bypassButton);
@@ -52,6 +57,7 @@ void BuzzyGainAudioProcessorEditor::resized()
 {
     auto area = getLocalBounds().reduced (30);
     title.setBounds (area.removeFromTop (28));
+    presetMenu.setBounds (getWidth() - 250, 30, 180, 26);
     subtitle.setBounds (area.removeFromTop (22));
     area.removeFromTop (12);
     auto controls = area.reduced (10);
@@ -62,6 +68,7 @@ void BuzzyGainAudioProcessorEditor::resized()
     outputLabel.setBounds (right.removeFromTop (24));
     outputMeter.setBounds (right.reduced (16, 2));
     auto centre = controls.reduced (20, 0);
+    visualizer.setBounds (centre.removeFromTop (72));
     gainLabel.setBounds (centre.removeFromBottom (24));
     gainKnob.setBounds (centre.reduced (4));
     bypassButton.setBounds (getWidth() - 110, 30, 78, 24);
@@ -71,4 +78,5 @@ void BuzzyGainAudioProcessorEditor::timerCallback()
 {
     inputMeter.setLevel (processor.inputLevel.load (std::memory_order_relaxed));
     outputMeter.setLevel (processor.outputLevel.load (std::memory_order_relaxed));
+    visualizer.repaint();
 }

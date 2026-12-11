@@ -18,6 +18,7 @@ BuzzyEchoAudioProcessorEditor::BuzzyEchoAudioProcessorEditor (BuzzyEchoAudioProc
     getConstrainer()->setSizeLimits (520, 280, 1200, 760);
     buzzy::ui::applyBaseLookAndFeel (getLookAndFeel());
     configureLabel (title, "BUZZY BEATS", buzzy::ui::colour (buzzy::ui::primaryText), juce::Justification::left);
+    addAndMakeVisible (presetMenu);
     title.setFont (juce::Font (juce::Font::getDefaultSansSerifFontName(), 22.0f, juce::Font::bold));
     configureLabel (subtitle, "BUZZY ECHO  /  More Sound. Less CPU.", buzzy::ui::colour (buzzy::ui::secondaryText), juce::Justification::left);
     configureLabel (delayLabel, "DELAY", buzzy::ui::colour (buzzy::ui::secondaryText));
@@ -32,8 +33,8 @@ BuzzyEchoAudioProcessorEditor::BuzzyEchoAudioProcessorEditor (BuzzyEchoAudioProc
     mixKnob.setRange (0.0, 1.0, 0.001);
     mixKnob.setNumDecimalPlacesToDisplay (1);
     juce::Component* components[] { &title, &subtitle, &delayLabel, &feedbackLabel, &mixLabel, &inputLabel, &outputLabel,
-                                    &delayKnob, &feedbackKnob, &mixKnob, &inputMeter, &outputMeter,
-                                    &pingPongButton, &syncButton, &bypassButton };
+                                     &delayKnob, &feedbackKnob, &mixKnob, &inputMeter, &outputMeter,
+                                     &pingPongButton, &syncButton, &bypassButton, &visualizer };
     for (auto* component : components)
         addAndMakeVisible (component);
     delayAttachment = std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment> (processor.parameters, "delay", delayKnob);
@@ -61,6 +62,7 @@ void BuzzyEchoAudioProcessorEditor::resized()
 {
     auto area = getLocalBounds().reduced (30);
     title.setBounds (area.removeFromTop (28));
+    presetMenu.setBounds (getWidth() - 250, 30, 180, 26);
     subtitle.setBounds (area.removeFromTop (22));
     area.removeFromTop (12);
     auto meters = area.removeFromLeft (48);
@@ -74,6 +76,8 @@ void BuzzyEchoAudioProcessorEditor::resized()
     syncButton.setBounds (buttons.removeFromRight (64));
     pingPongButton.setBounds (buttons.removeFromRight (100));
     auto controls = area.reduced (8, 0);
+    visualizer.setBounds (controls.removeFromTop (72));
+    controls.removeFromTop (8);
     auto first = controls.removeFromLeft (controls.getWidth() / 3);
     auto second = controls.removeFromLeft (controls.getWidth() / 2);
     delayLabel.setBounds (first.removeFromBottom (20));
@@ -88,4 +92,5 @@ void BuzzyEchoAudioProcessorEditor::timerCallback()
 {
     inputMeter.setLevel (processor.inputLevel.load (std::memory_order_relaxed));
     outputMeter.setLevel (processor.outputLevel.load (std::memory_order_relaxed));
+    visualizer.repaint();
 }

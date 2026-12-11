@@ -1,4 +1,4 @@
 #include "../Source/DynamicsProcessor.h"
 #include <iostream>
 #include <cmath>
-int main(){juce::ScopedJuceInitialiser_GUI init;BuzzyDynamicsAudioProcessor p;p.prepareToPlay(48000,128);juce::AudioBuffer<float>b(2,128);b.clear();b.setSample(0,0,1);juce::MidiBuffer m;p.processBlock(b,m);for(int i=0;i<128;++i)if(!std::isfinite(b.getSample(0,i)))return 1;std::cout<<"Buzzy Dynamics tests passed.\n";return 0;}
+int main(){juce::ScopedJuceInitialiser_GUI init;BuzzyDynamicsAudioProcessor p;p.prepareToPlay(48000,128);juce::AudioBuffer<float>b(2,128);b.clear();b.setSample(0,0,1);juce::MidiBuffer m;p.processBlock(b,m);for(int i=0;i<128;++i)if(!std::isfinite(b.getSample(0,i)))return 1;p.parameters.getParameter("multiband")->setValueNotifyingHost(1.0f);for(int block=0;block<40;++block){for(int i=0;i<128;++i){const auto sample=.8f*std::sin(2.0f*juce::MathConstants<float>::pi*220.0f*(block*128+i)/48000.0f);b.setSample(0,i,sample);b.setSample(1,i,sample);}p.processBlock(b,m);for(int c=0;c<2;++c)for(int i=0;i<128;++i)if(!std::isfinite(b.getSample(c,i))||std::abs(b.getSample(c,i))>2.0f)return 1;}std::cout<<"Buzzy Dynamics tests passed.\n";return 0;}

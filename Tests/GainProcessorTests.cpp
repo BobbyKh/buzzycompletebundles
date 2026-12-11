@@ -23,6 +23,8 @@ void testGainAndBypass()
     buffer.setSample (0, 0, 1.0f);
     buffer.setSample (1, 0, 1.0f);
     processor.parameters.getParameter ("gain")->setValueNotifyingHost (1.0f);
+    require (processor.parameters.getRawParameterValue ("gain")->load() > 23.9f,
+             "gain parameter should reach +24 dB");
     juce::MidiBuffer midi;
     for (int block = 0; block < 20; ++block)
         processor.processBlock (buffer, midi);

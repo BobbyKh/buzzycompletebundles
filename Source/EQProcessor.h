@@ -21,6 +21,6 @@ public:
     juce::AudioProcessorValueTreeState parameters; std::atomic<float> inputLevel { 0 }, outputLevel { 0 };
     static juce::AudioProcessorValueTreeState::ParameterLayout createParameterLayout();
 private:
-    buzzy::dsp::Biquad low, mid, high; float sampleRate = 44100.0f;
+    buzzy::dsp::Biquad low, lowMid, mid, highMid, high; float sampleRate = 44100.0f;
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (BuzzyEQAudioProcessor)
 };

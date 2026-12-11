@@ -39,7 +39,27 @@ public:
         const auto beta = 2.0f * std::sqrt (a) * sn * 0.5f;
         set (a * ((a + 1.0f) + (a - 1.0f) * cs + beta), -2.0f * a * ((a - 1.0f) + (a + 1.0f) * cs),
              a * ((a + 1.0f) + (a - 1.0f) * cs - beta), (a + 1.0f) - (a - 1.0f) * cs + beta,
-             2.0f * ((a - 1.0f) - (a + 1.0f) * cs), (a + 1.0f) - (a - 1.0f) * cs - beta);
+              2.0f * ((a - 1.0f) - (a + 1.0f) * cs), (a + 1.0f) - (a - 1.0f) * cs - beta);
+    }
+
+    void setLowPass (float sampleRate, float frequency, float q = 0.7071f) noexcept
+    {
+        const auto omega = 2.0f * 3.14159265358979323846f * frequency / sampleRate;
+        const auto sn = std::sin (omega);
+        const auto cs = std::cos (omega);
+        const auto alpha = sn / (2.0f * q);
+        set ( (1.0f - cs) * 0.5f, 1.0f - cs, (1.0f - cs) * 0.5f,
+              1.0f + alpha, -2.0f * cs, 1.0f - alpha);
+    }
+
+    void setHighPass (float sampleRate, float frequency, float q = 0.7071f) noexcept
+    {
+        const auto omega = 2.0f * 3.14159265358979323846f * frequency / sampleRate;
+        const auto sn = std::sin (omega);
+        const auto cs = std::cos (omega);
+        const auto alpha = sn / (2.0f * q);
+        set ( (1.0f + cs) * 0.5f, -(1.0f + cs), (1.0f + cs) * 0.5f,
+              1.0f + alpha, -2.0f * cs, 1.0f - alpha);
     }
 
     float process (float input, int channel) noexcept

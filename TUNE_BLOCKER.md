@@ -1,5 +1,5 @@
 # Buzzy Tune Blocker
 
-Buzzy Tune is shipped as a safe groundwork target, not as a pitch-correction product. Its APVTS parameters, native editor, state serialization, mono/stereo layout validation, and bypass-safe passthrough are verified. `processBlock` intentionally does not modify audio.
+Buzzy Tune now uses a bounded YIN detector and the MIT-licensed Signalsmith Stretch engine for pitch, time, formant, and harmony processing. At zero correction, or when bypassed, it remains transparent.
 
-A production pitch-correction implementation still requires a tested monophonic pitch detector, voiced/unvoiced handling, octave/error rejection, target-note quantization, phase-coherent resampling or a suitable low-latency algorithm, latency reporting, and artifact/performance validation. No such implementation is present in this repository, so claiming correction would be unsafe and misleading.
+The production release gate still requires dedicated detector, voiced/unvoiced, octave rejection, artifact, latency, offline-render, harmony, and DAW compatibility validation. Until those tests pass, describe Tune as an initial correction engine rather than a finished vocal tuning product.

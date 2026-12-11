@@ -1,4 +1,5 @@
 #include "SpaceProcessor.h"
+#include <BuzzyCore/Visualizer.h>
 #include "SpaceEditor.h"
 
 namespace
@@ -59,6 +60,7 @@ bool BuzzySpaceAudioProcessor::isBusesLayoutSupported (const BusesLayout& layout
 
 void BuzzySpaceAudioProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::MidiBuffer&)
 {
+    buzzy::ui::sharedVisualizer.push (buffer);
     juce::ScopedNoDenormals noDenormals;
     const auto bypassed = parameters.getRawParameterValue (bypassId)->load() > 0.5f;
     preDelay.setTargetValue (parameters.getRawParameterValue (preDelayId)->load());

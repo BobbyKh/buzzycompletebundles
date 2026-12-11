@@ -20,6 +20,7 @@ BuzzySpaceAudioProcessorEditor::BuzzySpaceAudioProcessorEditor (BuzzySpaceAudioP
     const auto primary = buzzy::ui::colour (buzzy::ui::primaryText);
     const auto secondary = buzzy::ui::colour (buzzy::ui::secondaryText);
     label (title, "BUZZY BEATS", primary, juce::Justification::left);
+    addAndMakeVisible (presetMenu);
     title.setFont (juce::Font (juce::Font::getDefaultSansSerifFontName(), 22.0f, juce::Font::bold));
     label (subtitle, "BUZZY SPACE  /  More Sound. Less CPU.", secondary, juce::Justification::left);
     label (preDelayLabel, "PRE DELAY", secondary);
@@ -35,8 +36,8 @@ BuzzySpaceAudioProcessorEditor::BuzzySpaceAudioProcessorEditor (BuzzySpaceAudioP
     widthKnob.setRange (0.0, 1.0, 0.001);
     mixKnob.setRange (0.0, 1.0, 0.001);
     juce::Component* components[] { &title, &subtitle, &preDelayLabel, &roomSizeLabel, &dampingLabel, &widthLabel, &mixLabel,
-                                    &inputLabel, &outputLabel, &preDelayKnob, &roomSizeKnob, &dampingKnob, &widthKnob, &mixKnob,
-                                    &inputMeter, &outputMeter, &bypassButton };
+                                     &inputLabel, &outputLabel, &preDelayKnob, &roomSizeKnob, &dampingKnob, &widthKnob, &mixKnob,
+                                     &inputMeter, &outputMeter, &bypassButton, &visualizer };
     for (auto* component : components)
         addAndMakeVisible (component);
     preDelayAttachment = std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment> (processor.parameters, "pre_delay", preDelayKnob);
@@ -64,6 +65,7 @@ void BuzzySpaceAudioProcessorEditor::resized()
 {
     auto area = getLocalBounds().reduced (30);
     title.setBounds (area.removeFromTop (28));
+    presetMenu.setBounds (getWidth() - 250, 30, 180, 26);
     subtitle.setBounds (area.removeFromTop (22));
     area.removeFromTop (12);
     auto meters = area.removeFromLeft (48);
@@ -74,6 +76,8 @@ void BuzzySpaceAudioProcessorEditor::resized()
     outputMeter.setBounds (output.reduced (14, 0));
     bypassButton.setBounds (area.removeFromBottom (26).removeFromRight (84));
     auto controls = area.reduced (8, 0);
+    visualizer.setBounds (controls.removeFromTop (72));
+    controls.removeFromTop (8);
     const auto width = controls.getWidth() / 5;
     auto place = [&controls, width] (juce::Slider& knob, juce::Label& caption)
     {
@@ -92,4 +96,5 @@ void BuzzySpaceAudioProcessorEditor::timerCallback()
 {
     inputMeter.setLevel (processor.inputLevel.load (std::memory_order_relaxed));
     outputMeter.setLevel (processor.outputLevel.load (std::memory_order_relaxed));
+    visualizer.repaint();
 }

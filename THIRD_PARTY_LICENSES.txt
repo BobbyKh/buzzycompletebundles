@@ -1,0 +1,47 @@
+Buzzy Beat Music Studio - Third-Party License Register
+
+This register covers dependencies currently used by the source tree and dependencies evaluated for planned integrations. A dependency is not included in a distributable binary unless the project build links or embeds it.
+
+JUCE Framework 8.0.4
+--------------------
+Source: https://github.com/juce-framework/JUCE
+License: Dual-licensed under the GNU AGPLv3 or the JUCE 8 commercial licence.
+Commercial distribution note: this proprietary plugin bundle requires a valid JUCE commercial licence. The AGPL option is not compatible with this closed-source distribution.
+JUCE contains additional notices listed in the JUCE repository, including BSD, MIT, ISC, Apache, zlib, public-domain and proprietary SDK notices. The applicable notices must remain available with the distribution.
+
+Signalsmith Stretch 1.4.0
+--------------------------
+Source: https://github.com/Signalsmith-Audio/signalsmith-stretch
+License: MIT
+Copyright: (c) 2022 Geraint Luff / Signalsmith Audio Ltd.
+Signalsmith Linear, used by Signalsmith Stretch, is also MIT licensed.
+
+Sevagh pitch-detection
+----------------------
+Source: https://github.com/sevagh/pitch-detection
+License: MIT
+Copyright: (c) 2018 Sevag Hanssian.
+Status: evaluated; not linked by the current build. The upstream CMake project declares FFTS and mlpack dependencies; their exact versions and notices must be pinned and included before enabling this integration.
+
+DaisySP
+-------
+Source: https://github.com/daisyaudio/DaisySP
+License: MIT
+Copyright: (c) 2020 Electrosmith, Corp.
+The repository also contains separately attributed MIT-licensed Plaits and Soundpipe code. Status: evaluated; not linked by the current build.
+
+RNNoise
+-------
+Source: https://github.com/xiph/rnnoise
+License: BSD-style 3-clause licence.
+Copyright notices include Mozilla, Jean-Marc Valin, Xiph.Org Foundation and Mark Borgerding. Status: evaluated; not linked by the current build. The bundled model/data and build-generated sources must be reviewed with the selected RNNoise revision before distribution.
+
+iPlug2
+------
+Source: https://github.com/iPlug2/iPlug2
+License: zlib-like permissive licence with additional notices for WDL, NanoVG, NanoSVG, MetalNanoVG, RtAudio and RtMidi.
+Status: not used. The project already uses JUCE for the plugin framework, so iPlug2 is not added as a second host/framework dependency.
+
+Project-owned code
+------------------
+The Buzzy Beat source and brand assets are proprietary unless otherwise stated. This file does not grant rights to project-owned code.

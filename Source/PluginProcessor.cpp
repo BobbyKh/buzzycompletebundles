@@ -1,4 +1,5 @@
 #include "PluginProcessor.h"
+#include <BuzzyCore/Visualizer.h>
 #include "PluginEditor.h"
 #include <cmath>
 
@@ -19,7 +20,7 @@ juce::AudioProcessorValueTreeState::ParameterLayout BuzzyGainAudioProcessor::cre
 {
     std::vector<std::unique_ptr<juce::RangedAudioParameter>> params;
     params.push_back (std::make_unique<juce::AudioParameterFloat> (
-        gainId, "Gain", juce::NormalisableRange<float> (-60.0f, 12.0f, 0.01f), 0.0f,
+        gainId, "Gain", juce::NormalisableRange<float> (0.0f, 24.0f, 0.01f), 0.0f,
         juce::AudioParameterFloatAttributes().withLabel ("dB")));
     params.push_back (std::make_unique<juce::AudioParameterBool> (bypassId, "Bypass", false));
     return { params.begin(), params.end() };
@@ -45,6 +46,7 @@ bool BuzzyGainAudioProcessor::isBusesLayoutSupported (const BusesLayout& layouts
 
 void BuzzyGainAudioProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::MidiBuffer&)
 {
+    buzzy::ui::sharedVisualizer.push (buffer);
     juce::ScopedNoDenormals noDenormals;
     const auto bypassed = parameters.getRawParameterValue (bypassId)->load() > 0.5f;
     const auto targetGain = juce::Decibels::decibelsToGain (parameters.getRawParameterValue (gainId)->load());

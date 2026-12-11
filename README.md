@@ -6,8 +6,8 @@ Product position: **More Sound. Less CPU.**
 
 ## Current Scope
 
-- Buzzy Gain, Echo, Space, EQ, Dynamics, Tune groundwork, and Complete VST3/AU targets.
-- Buzzy Tune is intentionally not advertised as pitch correction until its DSP blocker is resolved; see `TUNE_BLOCKER.md`.
+- Buzzy Gain, Echo, Space, EQ, Dynamics, Tune, and Complete VST3/AU targets.
+- Buzzy Tune contains an initial monophonic correction engine. It still requires host, latency, and artifact validation before commercial pitch-correction claims; see `TUNE_BLOCKER.md`.
 - Native JUCE C++17 VST3/AU plugin target.
 - Audio-safe gain processing with 20 ms smoothing and bypass.
 - Stable `gain` and `bypass` parameter IDs with APVTS state persistence.
@@ -25,11 +25,11 @@ cmake --build build --config Release
 ctest --test-dir build -C Release --output-on-failure
 ```
 
-If network access is approved, the default configuration downloads JUCE through CMake FetchContent. The local environment inspected for this milestone does not currently contain CMake, a C++ compiler, or JUCE.
+If network access is approved, the default configuration downloads JUCE through CMake FetchContent. For reproducible builds, provide a local JUCE checkout with `-DBUZZY_FETCH_JUCE=OFF`.
 
 ## Repository Layout
 
 - `Core/`: shared Buzzy Core design system and UI primitives.
-- `Source/`: Buzzy Gain processor/editor.
+- `Source/`: product processors and editors.
 - `Tests/`: processor tests and benchmark utility.
 - `docs/`: engineering and release documentation.

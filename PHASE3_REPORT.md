@@ -19,4 +19,4 @@ Release configuration and build passed on Windows x64 using MSVC 19.44.35230, CM
 
 ## Next Milestone
 
-The EQ, Dynamics, Tune groundwork, and Complete bundle targets are now implemented. The remaining product-critical milestone is a verified Buzzy Tune pitch-correction engine, followed by pluginval, DAW compatibility, installers, signing, and release hardening.
+The EQ, Dynamics, initial Tune correction engine, and Complete bundle targets are now implemented. The remaining product-critical work is pluginval, DAW compatibility, Tune artifact/latency validation, installer smoke testing, signing, and release hardening.
